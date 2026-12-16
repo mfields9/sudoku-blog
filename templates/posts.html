@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Posts | Sudoku Corner{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>General posts</h1>
+  <a class="btn btn-primary" href="{{ url_for('new_post') }}">Write a post</a>
+</div>
+{% for post in posts %}
+  <article class="card mb-3 shadow-sm">
+    <div class="card-body">
+      <h2 class="h4">{{ post.title }}</h2>
+      <p class="text-muted">Posted by {{ post.author }}</p>
+      <p class="mb-0">{{ post.body }}</p>
+    </div>
+  </article>
+{% else %}
+  <p>No posts have been shared yet.</p>
+{% endfor %}
+{% endblock %}

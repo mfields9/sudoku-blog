@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Home | Sudoku Corner{% endblock %}
+{% block content %}
+<section class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+  <h1 class="display-5 fw-bold">Solve together.</h1>
+  <p class="lead">Share a Sudoku puzzle, ask for a hint, or start a conversation with other puzzle fans.</p>
+  <a class="btn btn-primary" href="{{ url_for('new_post') }}">Share a puzzle or post</a>
+</section>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="h4">Latest puzzle</h2>
+        {% if puzzles %}
+          <h3 class="h5">{{ puzzles[0].title }}</h3>
+          <p class="text-muted">Posted by {{ puzzles[0].author }}</p>
+          <a href="{{ url_for('puzzle_list') }}">Browse all puzzles &rarr;</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="h4">Latest discussion</h2>
+        {% if posts %}
+          <h3 class="h5">{{ posts[0].title }}</h3>
+          <p class="text-muted">Posted by {{ posts[0].author }}</p>
+          <a href="{{ url_for('post_list') }}">Read all posts &rarr;</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

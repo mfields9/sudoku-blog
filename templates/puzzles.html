@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Puzzles | Sudoku Corner{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Sudoku puzzles</h1>
+  <a class="btn btn-primary" href="{{ url_for('new_post') }}">Upload a puzzle</a>
+</div>
+{% for puzzle in puzzles %}
+  <article class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h2 class="h4">{{ puzzle.title }}</h2>
+      <p class="text-muted">Posted by {{ puzzle.author }}</p>
+      <pre class="bg-light p-3 border rounded">{{ puzzle.grid }}</pre>
+      <p class="mb-0"><strong>Question:</strong> {{ puzzle.question or "No question yet." }}</p>
+    </div>
+  </article>
+{% else %}
+  <p>No puzzles have been shared yet.</p>
+{% endfor %}
+{% endblock %}

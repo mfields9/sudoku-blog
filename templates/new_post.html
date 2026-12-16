@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Share something | Sudoku Corner{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1 class="mb-4">Share a puzzle or post</h1>
+    <form method="post" class="card card-body shadow-sm">
+      <div class="mb-3">
+        <label for="kind" class="form-label">What are you sharing?</label>
+        <select id="kind" name="kind" class="form-select">
+          <option value="puzzle">A Sudoku puzzle</option>
+          <option value="post">A general post or inquiry</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input id="title" name="title" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label for="author" class="form-label">Your name</label>
+        <input id="author" name="author" class="form-control" placeholder="Anonymous">
+      </div>
+      <div class="mb-3">
+        <label for="grid" class="form-label">Sudoku grid <span class="text-muted">(use 0 for blank cells)</span></label>
+        <textarea id="grid" name="grid" class="form-control" rows="5" placeholder="530070000..."></textarea>
+      </div>
+      <div class="mb-3">
+        <label for="body" class="form-label">Question or message</label>
+        <textarea id="body" name="body" class="form-control" rows="5" required></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">Publish</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
